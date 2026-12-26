@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doa Rabbana</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% 30%,#5b2a6e,#1c0a24 70%);color:#f5ecdc;font-family:system-ui,sans-serif;display:flex;flex-direction:column;text-align:center;overflow:hidden}
+header{padding:16px;color:#c9a45c;font-size:14px}
+main{flex:1;overflow:auto;display:flex;padding:12px 22px}
+#s{margin:auto;max-width:720px}
+#s>*{animation:naik .9s ease both}
+.a{font:clamp(28px,7vw,46px)/2 Amiri,serif}
+.r{font:italic clamp(18px,4.5vw,24px) 'Cormorant Garamond',serif;color:#e6c374;margin:14px 0;animation-delay:.4s!important}
+.m{font-size:clamp(15px,4vw,19px);line-height:1.6;animation-delay:.8s!important}
+@keyframes naik{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+#bar{height:3px;background:#e6c374;width:0}
+nav{display:flex;justify-content:center;gap:12px;padding:14px}
+button{background:#4a2058;color:#f5ecdc;border:1px solid #c9a45c;border-radius:20px;padding:10px 18px;font-size:15px}
+</style>
+</head>
+<body>
+<header id="n"></header>
+<main><div id="s"></div></main>
+<div id="bar"></div>
+<nav><button id="p">‹ Sebelum</button><button id="t">Jeda</button><button id="x">Seterus ›</button></nav>
+<script>
+const D=[["رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ", "Rabbana taqabbal minna innaka antas-sami'ul-'alim", "Wahai Tuhan kami, terimalah daripada kami. Sesungguhnya Engkau Maha Mendengar, Maha Mengetahui. (al-Baqarah 2:127)"], ["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar", "Wahai Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta peliharalah kami daripada azab neraka. (al-Baqarah 2:201)"], ["رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ", "Rabbana la tuzigh qulubana ba'da idh hadaytana wa hab lana min ladunka rahmatan innaka antal-wahhab", "Wahai Tuhan kami, janganlah Engkau pesongkan hati kami setelah Engkau beri kami petunjuk, dan kurniakanlah kami rahmat dari sisi-Mu. Sesungguhnya Engkau Maha Pemberi. (Ali 'Imran 3:8)"], ["رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ", "Rabbana zalamna anfusana wa in lam taghfir lana wa tarhamna lanakunanna minal-khasirin", "Wahai Tuhan kami, kami telah menzalimi diri kami sendiri. Jika Engkau tidak mengampuni dan merahmati kami, nescaya kami termasuk orang yang rugi. (al-A'raf 7:23)"]];
+const $=id=>document.getElementById(id);
+let i=0,main=true,timer,a;
+function show(k){
+  i=(k+D.length)%D.length;
+  const [ar,r,m]=D[i];
+  $('s').innerHTML=`<p class="a" dir="rtl" lang="ar">${ar}</p><p class="r">${r}</p><p class="m">${m}</p>`;
+  $('n').textContent=`Doa · ${i+1} / ${D.length}`;
+  run();
+}
+function run(){
+  clearTimeout(timer); if(a)a.cancel();
+  const ms=4000+D[i][0].length*70;
+  a=$('bar').animate([{width:0},{width:'100%'}],{duration:ms,fill:'forwards'});
+  if(main) timer=setTimeout(()=>show(i+1),ms); else a.pause();
+}
+$('p').onclick=()=>show(i-1);
+$('x').onclick=()=>show(i+1);
+$('t').onclick=()=>{main=!main;$('t').textContent=main?'Jeda':'Main';run()};
+show(0);
+let lock;
+async function jaga(){
+  try{ if(navigator.wakeLock&&document.visibilityState==='visible'&&(!lock||lock.released)) lock=await navigator.wakeLock.request('screen'); }catch(e){}
+}
+document.addEventListener('visibilitychange',jaga);
+document.addEventListener('click',jaga);
+jaga();
+</script>
+</body>
+</html>

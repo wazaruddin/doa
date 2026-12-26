@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slaid Enam Doa</title>
+<meta name="claude:search" content="Slaid beranimasi dalam bahasa Melayu untuk enam doa, dengan teks Arab, rumi dan maksud. Pengguna leret atau tekan butang untuk bertukar doa, atau main secara automatik. Latar hijau gelap dengan hiasan bintang lapan bucu.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f0ea;--ink:#10342d;--soft:#47655d;--gold:#946b12;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c2a26;--ink:#f1ead6;--soft:#a9c2b8;--gold:#e0b552;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c2a26;--ink:#f1ead6;--soft:#a9c2b8;--gold:#e0b552;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:Figtree,sans-serif;display:flex;flex-direction:column;overflow:hidden;text-align:center}
+svg{position:fixed;width:150vmin;height:150vmin;left:calc(50% - 75vmin);top:calc(50% - 75vmin);fill:none;stroke:var(--gold);stroke-width:.25;opacity:.18;animation:spin 120s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+main{flex:1;min-height:0;overflow-y:auto;display:flex;padding:24px;position:relative}
+article{margin:auto;max-width:640px;width:100%}
+.ar{font:400 clamp(1.8rem,7vw,3rem)/2 Amiri,serif}
+.ar span{display:inline-block;animation:in .8s both}
+.rumi{color:var(--gold);font-style:italic;margin:20px 0 14px;line-height:1.7}
+.maksud{color:var(--soft);line-height:1.6}
+.rumi,.maksud{animation:in .9s both}
+@keyframes in{from{opacity:0;filter:blur(8px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
+nav{position:relative;padding:12px 16px 18px}
+#dots{display:flex;justify-content:center;margin-bottom:8px}
+#dots button{width:32px;height:32px;padding:0;border:0;background:none}
+#dots button::after{content:"";display:block;width:10px;height:10px;margin:auto;border-radius:50%;border:1px solid var(--gold)}
+#dots [aria-current=true]::after{background:var(--gold)}
+.c{display:flex;gap:10px;justify-content:center}
+.c button{font:600 .95rem Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--gold);border-radius:99px;padding:11px 18px}
+button:focus-visible{outline:2px solid var(--gold)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 50)"><rect x="-32" y="-32" width="64" height="64"/><rect x="-32" y="-32" width="64" height="64" transform="rotate(45)"/><circle r="32"/><circle r="45"/></g></svg>
+<main><article id="s" aria-live="polite"></article></main>
+<nav><div id="dots"></div><div class="c"><button id="p">Sebelum</button><button id="a">Main auto</button><button id="n">Seterusnya</button></div></nav>
+<script>
+const D=[
+["رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا","Radhitu billahi rabba, wa bil-Islami dina, wa bi Muhammadin sallallahu 'alaihi wa sallama nabiyya.","Aku reda Allah sebagai Tuhanku, Islam sebagai agamaku, dan Muhammad SAW sebagai nabiku."],
+["اللَّهُمَّ إِنِّي أَسْأَلُكَ نَفْسًا مُطْمَئِنَّةً، تُؤْمِنُ بِلِقَائِكَ، وَتَرْضَىٰ بِقَضَائِكَ، وَتَقْنَعُ بِعَطَائِكَ","Allahumma inni as-aluka nafsan mutma-innah, tu'minu biliqa-ik, wa tardha biqadha-ik, wa taqna'u bi'atha-ik.","Ya Allah, aku memohon jiwa yang tenang, yang beriman akan pertemuan dengan-Mu, reda dengan ketentuan-Mu dan berasa cukup dengan pemberian-Mu."],
+["اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَىٰ، وَالتُّقَىٰ، وَالْعَفَافَ، وَالْغِنَىٰ","Allahumma inni as-alukal-huda, wat-tuqa, wal-'afafa, wal-ghina.","Ya Allah, aku memohon petunjuk, ketakwaan, kesucian diri dan kecukupan."],
+["اللَّهُ أَكْبَرُ كَبِيرًا، وَالْحَمْدُ لِلَّهِ كَثِيرًا، وَسُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلًا","Allahu akbaru kabira, walhamdu lillahi kathira, wa subhanallahi bukratan wa asila.","Allah Maha Besar dengan sebesar-besarnya, segala puji yang banyak bagi Allah, dan Maha Suci Allah pada waktu pagi dan petang."],
+["اللَّهُمَّ اغْفِرْ لِي ذَنْبِي، وَوَسِّعْ لِي فِي دَارِي، وَبَارِكْ لِي فِي رِزْقِي","Allahummaghfir li dzanbi, wa wassi' li fi dari, wa barik li fi rizqi.","Ya Allah, ampunkanlah dosaku, luaskanlah rumahku dan berkatilah rezekiku."],
+["اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَاجْبُرْنِي، وَعَافِنِي، وَارْزُقْنِي، وَارْفَعْنِي","Allahummaghfir li, warhamni, wahdini, wajburni, wa 'afini, warzuqni, warfa'ni.","Ya Allah, ampunilah aku, rahmatilah aku, berilah aku petunjuk, cukupkanlah kekuranganku, sihatkanlah aku, kurniakanlah aku rezeki dan angkatlah darjatku."]];
+const $=id=>document.getElementById(id);let i=0,t=null;
+function show(k){i=(k+D.length)%D.length;const [ar,r,m]=D[i],w=ar.split(" "),end=w.length*.18;
+$("s").innerHTML=`<p class="ar" dir="rtl" lang="ar">${w.map((x,j)=>`<span style="animation-delay:${j*.18}s">${x}</span>`).join(" ")}</p><p class="rumi" style="animation-delay:${end}s">${r}</p><p class="maksud" style="animation-delay:${end+.4}s">${m}</p>`;
+[...$("dots").children].forEach((b,j)=>b.setAttribute("aria-current",j==i));
+document.querySelector("main").scrollTop=0;if(t)auto()}
+function auto(){clearTimeout(t);t=setTimeout(()=>show(i+1),6000+D[i][0].split(" ").length*400)}
+function toggle(){if(t){clearTimeout(t);t=null}else auto();$("a").textContent=t?"Jeda":"Main auto"}
+D.forEach((_,j)=>{const b=document.createElement("button");b.setAttribute("aria-label","Doa "+(j+1));b.onclick=()=>show(j);$("dots").append(b)});
+$("p").onclick=()=>show(i-1);$("n").onclick=()=>show(i+1);$("a").onclick=toggle;
+addEventListener("keydown",e=>{if(e.key=="ArrowRight")show(i+1);if(e.key=="ArrowLeft")show(i-1)});
+let x,y;addEventListener("touchstart",e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))show(i+(dx<0?1:-1))});
+show(0);
+</script>
+</body>
+</html>

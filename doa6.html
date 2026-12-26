@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slaid Doa</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% 30%,#2a1216,#0a0808 70%);color:#f5ecdc;font-family:system-ui,sans-serif;display:flex;flex-direction:column;text-align:center;overflow:hidden}
+header{padding:16px;color:#c9a45c;font-size:14px}
+main{flex:1;overflow:auto;display:flex;padding:12px 22px}
+#s{margin:auto;max-width:720px}
+#s>*{animation:naik .9s ease both}
+.a{font:clamp(28px,7vw,46px)/2 Amiri,serif}
+.r{font:italic clamp(18px,4.5vw,24px) 'Cormorant Garamond',serif;color:#e6c374;margin:14px 0;animation-delay:.4s!important}
+.m{font-size:clamp(15px,4vw,19px);line-height:1.6;animation-delay:.8s!important}
+@keyframes naik{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+#bar{height:3px;background:#e6c374;width:0}
+nav{display:flex;justify-content:center;gap:12px;padding:14px}
+button{background:#3a171c;color:#f5ecdc;border:1px solid #8a2733;border-radius:20px;padding:10px 18px;font-size:15px}
+</style>
+</head>
+<body>
+<header id="n"></header>
+<main><div id="s"></div></main>
+<div id="bar"></div>
+<nav><button id="p">‹ Sebelum</button><button id="t">Jeda</button><button id="x">Seterus ›</button></nav>
+<script>
+const D=[
+["اللَّهُمَّ اغْفِرْ لَنَا قَبْلَ الْمَوْتِ، وَارْحَمْنَا عِنْدَ الْمَوْتِ، وَلَا تُعَذِّبْنَا بَعْدَ الْمَوْتِ، وَلَا تُحَاسِبْنَا يَوْمَ الْقِيَامَةِ","Allahummaghfir lana qablal-mawti, warhamna 'indal-mawti, wa la tu'adh-dhibna ba'dal-mawti, wa la tuhasibna yawmal-qiyamah","Ya Allah, ampunilah kami sebelum mati, rahmatilah kami ketika mati, janganlah Engkau azab kami selepas mati, dan janganlah Engkau hisab kami pada hari Kiamat."],
+["إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ","Innaka la tukhliful-mi'ad","Sesungguhnya Engkau tidak memungkiri janji."],
+["اللَّهُمَّ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً","Allahumma rabbana atina fid-dunya hasanah wa fil-akhirati hasanah","Ya Allah, Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat,"],
+["وَقِنَا عَذَابَ النَّارِ وَقِنَا عَذَابَ الْحَشْرِ وَقِنَا عَذَابَ الْقَبْرِ وَقِنَا عَذَابَ الْمِيزَانِ","Wa qina 'adhaban-nar wa qina 'adhabal-hashr wa qina 'adhabal-qabr wa qina 'adhabal-mizan","dan peliharalah kami daripada azab neraka, azab Mahsyar, azab kubur dan azab Mizan."],
+["اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ","Allahumma innaka 'afuwwun karim","Ya Allah, sesungguhnya Engkau Maha Pemaaf, Maha Pemurah,"],
+["تُحِبُّ الْعَفْوَ فَاعْفُ عَنَّا، فَاعْفُ عَنَّا يَا كَرِيمُ فَاعْفُ عَنَّا يَا رَحِيمُ، فَاعْفُ عَنَّا يَا رَبَّ الْعَالَمِينَ","Tuhibbul-'afwa fa'fu 'anna, fa'fu 'anna ya karim, fa'fu 'anna ya rahim, fa'fu 'anna ya rabbal-'alamin","Engkau suka memaafkan, maka maafkanlah kami; maafkanlah kami wahai Yang Maha Pemurah, wahai Yang Maha Penyayang, wahai Tuhan sekalian alam."],
+["اللَّهُمَّ اغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ","Allahummaghfir lana dhunubana wa kaffir 'anna sayyi'atina wa tawaffana ma'al-abrar","Ya Allah, ampunilah dosa kami, hapuskanlah kesalahan kami, dan wafatkanlah kami bersama orang yang berbakti."],
+["اللَّهُمَّ لَكَ الْحَمْدُ كُلُّهُ، وَلَكَ الشُّكْرُ كُلُّهُ، وَإِلَيْهِ يُرْجَعُ الْأَمْرُ كُلُّهُ","Allahumma lakal-hamdu kulluh wa lakash-shukru kulluh wa ilayhi yurja'ul-amru kulluh","Ya Allah, bagi-Mu segala pujian dan segala syukur, dan kepada-Nya kembali segala urusan."],
+["اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ","Allahumma inni as'alukal-'afwa wal-'afiyah fid-dunya wal-akhirah","Ya Allah, aku memohon keampunan dan kesejahteraan di dunia dan akhirat."],
+["اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي","Allahumma inni as'alukal-'afwa wal-'afiyata fi dini wa dunyaya wa ahli wa mali","Ya Allah, aku memohon keampunan dan kesejahteraan pada agamaku, duniaku, keluargaku dan hartaku."],
+["اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي","Allahummastur 'awrati wa amin raw'ati","Ya Allah, tutupilah keaibanku dan tenteramkanlah ketakutanku."],
+["اللَّهُمَّ اهْدِنَا فِيمَنْ هَدَيْتَ","Allahummahdina fiman hadayt","Ya Allah, berilah kami petunjuk dalam golongan yang Engkau beri petunjuk,"],
+["وَعَافِنَا فِيمَنْ عَافَيْتَ","Wa 'afina fiman 'afayt","dan sejahterakanlah kami dalam golongan yang Engkau sejahterakan,"],
+["وَتَوَلَّنَا فِيمَنْ تَوَلَّيْتَ","Wa tawallana fiman tawallayt","dan peliharalah kami dalam golongan yang Engkau pelihara,"],
+["وَبَارِكْ لَنَا فِيمَا أَعْطَيْتَ","Wa barik lana fima a'tayt","dan berkatilah kami pada apa yang Engkau kurniakan."]];
+const $=id=>document.getElementById(id);
+let i=0,main=true,timer,a;
+function show(k){
+  i=(k+D.length)%D.length;
+  const [ar,r,m]=D[i];
+  $('s').innerHTML=`<p class="a" dir="rtl" lang="ar">${ar}</p><p class="r">${r}</p><p class="m">${m}</p>`;
+  $('n').textContent=`Doa · ${i+1} / ${D.length}`;
+  run();
+}
+function run(){
+  clearTimeout(timer); if(a)a.cancel();
+  const ms=4000+D[i][0].length*70;
+  a=$('bar').animate([{width:0},{width:'100%'}],{duration:ms,fill:'forwards'});
+  if(main) timer=setTimeout(()=>show(i+1),ms); else a.pause();
+}
+$('p').onclick=()=>show(i-1);
+$('x').onclick=()=>show(i+1);
+$('t').onclick=()=>{main=!main;$('t').textContent=main?'Jeda':'Main';run()};
+show(0);
+let lock;
+async function jaga(){
+  try{ if(navigator.wakeLock&&document.visibilityState==='visible'&&(!lock||lock.released)) lock=await navigator.wakeLock.request('screen'); }catch(e){}
+}
+document.addEventListener('visibilitychange',jaga);
+document.addEventListener('click',jaga);
+jaga();
+</script>
+</body>
+</html>

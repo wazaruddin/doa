@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lima doa pilihan</title>
+<meta name="claude:search" content="Slaid beranimasi dalam bahasa Melayu berisi lima doa dengan teks Arab, rumi dan maksud. Pembaca boleh leret atau tekan butang untuk bertukar slaid, atau mainkan secara automatik. Latar biru malam dengan tulisan emas.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e2a3b;--ink:#eef3f0;--soft:#a9c3c4;--gold:#e8c468;--line:#2b5063;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.6 "Nunito Sans",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+main{flex:1;position:relative;min-height:0}
+section{position:absolute;inset:0;overflow:auto;display:flex;padding:1.5rem;text-align:center;visibility:hidden;opacity:0;transition:opacity .5s,visibility .5s}
+section.on{visibility:visible;opacity:1}
+.in{margin:auto;max-width:40rem;width:100%}
+h1,h2{font-size:1.05rem;color:var(--soft);font-weight:700;margin-bottom:1.25rem}
+h1{font-size:2rem;color:var(--gold)}
+.ar{font:400 clamp(1.7rem,6.5vw,2.7rem)/2.1 Amiri,serif;color:var(--gold)}
+.ar span{display:inline-block;opacity:0}
+.on .ar span{animation:w .6s forwards}
+.rm{font-style:italic;margin-top:1.25rem}
+.ms{color:var(--soft);margin-top:.9rem;border-top:1px solid var(--line);padding-top:.9rem}
+.on .rm,.on .ms{animation:w .8s 1.2s both}
+@keyframes w{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:blur(0)}}
+nav{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.75rem 1rem}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:2rem;padding:.5rem 1rem;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold)}
+#bar{height:3px;background:var(--gold);width:0;transition:width .4s}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<main>
+<section><div class="in"><p class="ar">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</p><h1>Lima doa pilihan</h1><p>Leret atau tekan Seterusnya</p></div></section>
+<section><div class="in"><h2>Ya Hayyu Ya Qayyum</h2><p class="ar" lang="ar" dir="rtl">يَا حَيُّ، يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ</p><p class="rm">Yaa Hayyu yaa Qayyuum, birahmatika astaghiits, aslih lii sya'nii kullahu, wa laa takilnii ilaa nafsii tarfata 'ain.</p><p class="ms">Wahai Yang Maha Hidup, Yang Maha Berdiri Sendiri, dengan rahmat-Mu aku memohon pertolongan. Perbaikilah segala urusanku dan jangan serahkan aku kepada diriku walau sekelip mata.</p></div></section>
+<section><div class="in"><h2>Memohon keampunan segala dosa</h2><p class="ar" lang="ar" dir="rtl">اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ، دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلَانِيَتَهُ وَسِرَّهُ</p><p class="rm">Allaahummaghfir lii dzanbii kullah, diqqahu wa jillah, wa awwalahu wa aakhirah, wa 'alaaniyatahu wa sirrah.</p><p class="ms">Ya Allah, ampunilah seluruh dosaku, yang kecil dan yang besar, yang awal dan yang akhir, yang terang dan yang tersembunyi.</p></div></section>
+<section><div class="in"><h2>Memohon petunjuk dan kecukupan</h2><p class="ar" lang="ar" dir="rtl">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى، وَالتُّقَى، وَالْعَفَافَ، وَالْغِنَى</p><p class="rm">Allaahumma innii as-alukal-hudaa, wat-tuqaa, wal-'afaafa, wal-ghinaa.</p><p class="ms">Ya Allah, sesungguhnya aku memohon kepada-Mu petunjuk, ketakwaan, terpelihara diri dan kekayaan (rasa cukup).</p></div></section>
+<section><div class="in"><h2>Kebaikan dunia dan akhirat</h2><p class="ar" lang="ar" dir="rtl">اللَّهُمَّ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p><p class="rm">Allaahumma Rabbanaa aatinaa fid-dunyaa hasanah, wa fil-aakhirati hasanah, wa qinaa 'adzaaban-naar.</p><p class="ms">Ya Allah, Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta peliharalah kami daripada azab neraka.</p></div></section>
+<section><div class="in"><h2>Doa keampunan dan rezeki</h2><p class="ar" lang="ar" dir="rtl">اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَاجْبُرْنِي، وَعَافِنِي، وَارْزُقْنِي، وَارْفَعْنِي</p><p class="rm">Allaahummaghfir lii, warhamnii, wahdinii, wajburnii, wa 'aafinii, warzuqnii, warfa'nii.</p><p class="ms">Ya Allah, ampunilah aku, rahmatilah aku, berilah aku petunjuk, cukupkanlah kekuranganku, sihatkanlah aku, kurniakanlah aku rezeki dan angkatlah darjatku.</p></div></section>
+</main>
+<nav><button id="p">Sebelum</button><button id="a">Main automatik</button><button id="n">Seterusnya</button></nav>
+<script>
+const s=[...document.querySelectorAll('section')],$=id=>document.getElementById(id);
+document.querySelectorAll('.ar').forEach(e=>{e.dir='rtl';e.innerHTML=e.textContent.split(' ').map((w,i)=>`<span style="animation-delay:${i*.18}s">${w}</span>`).join(' ')});
+let i=0,t;
+function go(k){i=(k+s.length)%s.length;s.forEach((x,j)=>x.classList.toggle('on',j===i));s[i].scrollTop=0;$('bar').style.width=(i+1)/s.length*100+'%';if(t){clearTimeout(t);play()}}
+function play(){t=setTimeout(()=>go(i+1),6000+s[i].textContent.length*30)}
+function stop(){clearTimeout(t);t=0;$('a').textContent='Main automatik'}
+$('a').onclick=()=>{if(t)stop();else{play();$('a').textContent='Jeda'}};
+$('p').onclick=()=>go(i-1);$('n').onclick=()=>go(i+1);
+onkeydown=e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)};
+let x;addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)go(i+(d<0?1:-1))});
+go(0);
+</script>
+</body>
+</html>
