@@ -1,1 +1,218 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06382f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Koleksi Doa</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --hijau:#06382f; --hijau2:#0b5445; --emas:#e2bc6a; --krim:#fbf6e9; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    min-height:100vh;
+    font-family:'Nunito Sans', sans-serif;
+    color:var(--krim);
+    background-color:var(--hijau);
+    /* Corak geometri Islam (bintang 8 bucu) */
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23e2bc6a' stroke-opacity='.14'%3E%3Cpath d='M20 20h40v40H20zM40 12l28 28-28 28-28-28zM0 40h12M68 40h12M40 0v12M40 68v12'/%3E%3C/svg%3E");
+  }
+  .app {
+    max-width:430px;
+    margin:0 auto;
+    padding:calc(20px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+  }
+  header {
+    text-align:center;
+    background:linear-gradient(var(--hijau2), var(--hijau));
+    border:2px solid var(--emas);
+    border-radius:200px 200px 18px 18px;   /* bentuk mihrab */
+    padding:56px 14px 22px;
+    margin-bottom:22px;
+  }
+  .basmalah {
+    font-family:'Aref Ruqaa', 'Traditional Arabic', serif;
+    font-size:clamp(1.8rem, 8.5vw, 2.4rem);
+    line-height:1.9;
+    color:var(--emas);
+  }
+  h1 { font-size:1.35rem; margin-top:8px; }
+  nav { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .btn {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-height:104px;
+    background:var(--krim);
+    color:var(--hijau);
+    text-decoration:none;
+    font-weight:700;
+    text-align:center;
+    padding:12px;
+    border-radius:18px;
+    border-bottom:4px solid var(--emas);
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .12s;
+  }
+  .btn:active { transform:scale(.95); }
+  .btn:focus-visible { outline:3px solid var(--emas); outline-offset:3px; }
+  .btn span { font-size:1.8rem; }
+  .utama { grid-column:1 / -1; background:var(--emas); border-bottom-color:#a9863d; font-size:1.2rem; }
+  footer { text-align:center; font-size:.85rem; margin-top:22px; opacity:.85; }
 
+  /* Latar beranimasi */
+  body { background-image:none; }
+  .latar { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+  .corak { position:absolute; inset:-80px 0 0 -80px; animation:gerak 18s linear infinite;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23e2bc6a' stroke-opacity='.14'%3E%3Cpath d='M20 20h40v40H20zM40 12l28 28-28 28-28-28zM0 40h12M68 40h12M40 0v12M40 68v12'/%3E%3C/svg%3E"); }
+  .bulan { position:absolute; top:14px; right:22px; width:44px; height:44px; border-radius:50%;
+    box-shadow:-10px 6px 0 0 var(--emas); animation:apung 6s ease-in-out infinite; }
+  .bintang { position:absolute; color:var(--emas); animation:kelip 3s ease-in-out infinite; }
+  .btn { animation:masuk .5s backwards; }
+  @keyframes gerak { to { transform:translate(80px,80px); } }
+  @keyframes apung { 50% { translate:0 10px; filter:drop-shadow(0 0 12px var(--emas)); } }
+  @keyframes kelip { 0%,100% { opacity:.15; transform:scale(.6); } 50% { opacity:1; transform:scale(1.2); } }
+  @keyframes masuk { from { opacity:0; transform:translateY(24px); } }
+  @media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; } }
+
+  /* Butang dinamik */
+  .btn { position:relative; overflow:hidden; box-shadow:0 6px 14px #0006;
+    transition:transform .2s, box-shadow .2s; }
+  .btn:hover { transform:translateY(-4px); box-shadow:0 0 18px var(--emas); }
+  .btn:active { transform:scale(.94); }
+  .btn span { display:inline-block; }
+  .btn::after { content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%;
+    background:linear-gradient(90deg,transparent,#fff9,transparent);
+    transform:skewX(-20deg); animation:kilau 4s infinite; pointer-events:none; }
+  .riak { position:absolute; width:20px; height:20px; margin:-10px; border-radius:50%;
+    background:#0b544566; pointer-events:none; animation:riak .6s ease-out forwards; }
+  @keyframes kilau { 0%,60% { left:-60%; } 100% { left:130%; } }
+  @keyframes riak { to { transform:scale(18); opacity:0; } }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; } }
+
+  /* Paparan doa */
+  #paparan { position:fixed; inset:0; z-index:5; display:flex; flex-direction:column;
+    background:var(--hijau); padding-top:env(safe-area-inset-top); }
+  #paparan[hidden] { display:none; }
+  .bar { display:flex; align-items:center; gap:12px; padding:10px 12px; border-bottom:2px solid var(--emas); }
+  #kembali { font:inherit; font-weight:700; background:var(--emas); color:var(--hijau);
+    border:0; border-radius:20px; padding:10px 18px; cursor:pointer; }
+  #isi { flex:1; min-height:0; }
+  #isi iframe { width:100%; height:100%; border:0; background:#fff; }
+</style>
+</head>
+<body>
+<div class="latar" aria-hidden="true">
+  <div class="corak"></div>
+  <div class="bulan"></div>
+</div>
+<main class="app">
+  <header>
+    <p class="basmalah" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+    <h1>Koleksi Doa</h1>
+  </header>
+
+  <nav id="senarai" aria-label="Senarai doa"></nav>
+
+  <footer>Semoga Allah memakbulkan doa kita.</footer>
+</main>
+
+<div id="paparan" hidden>
+  <div class="bar">
+    <button id="kembali" type="button">‹ Kembali</button>
+    <strong id="tajuk"></strong>
+  </div>
+  <div id="isi"></div>
+</div>
+<script>
+  // SENARAI DOA: tukar tajuk di sini, atau tambah baris baru untuk doa baru
+  const doa = [
+    ["DoaSolat.html", "Doa Solat", "🕌"],
+    ["doa1.html", "Doa 1"],
+    ["doa2.html", "Doa 2"],
+    ["doa3.html", "Doa 3"],
+    ["doa4.html", "Doa 4"],
+    ["doa5.html", "Doa 5"],
+    ["doa6.html", "Doa 6"],
+    ["doa7.html", "Doa 7"]
+  ];
+  const asas = "https://wazaruddin.github.io/doa/";
+
+  doa.forEach(([fail, tajuk, ikon = "🤲"], i) => {
+    const a = document.createElement("a");
+    // Butang pertama penuh; butang terakhir penuh jika tiada pasangan
+    const penuh = i === 0 || (i === doa.length - 1 && i % 2 === 1);
+    a.className = penuh ? "btn utama" : "btn";
+    a.href = "#" + fail;
+    a.style.animationDelay = i * 0.08 + "s";
+    a.innerHTML = `<span>${ikon}</span>${tajuk}`;
+    document.getElementById("senarai").append(a);
+  });
+
+  // Bintang berkelip di kedudukan rawak
+  const latar = document.querySelector(".latar");
+  for (let i = 0; i < 35; i++) {
+    const b = document.createElement("i");
+    b.className = "bintang";
+    b.textContent = "✦";
+    b.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${6+Math.random()*10}px;animation-delay:${-Math.random()*3}s`;
+    latar.append(b);
+  }
+
+  // Riak dan getaran apabila butang ditekan
+  document.getElementById("senarai").addEventListener("pointerdown", e => {
+    const btn = e.target.closest(".btn");
+    if (!btn) return;
+    const kotak = btn.getBoundingClientRect();
+    const r = document.createElement("i");
+    r.className = "riak";
+    r.style.left = e.clientX - kotak.left + "px";
+    r.style.top = e.clientY - kotak.top + "px";
+    btn.append(r);
+    setTimeout(() => r.remove(), 600);
+    if (navigator.vibrate) navigator.vibrate(20);
+  });
+
+  // Buka doa dalam halaman yang sama (butang back telefon juga berfungsi)
+  const paparan = document.getElementById("paparan");
+  const isi = document.getElementById("isi");
+  let dariMenu = false;
+
+  function papar() {
+    const item = doa.find(d => d[0] === location.hash.slice(1));
+    isi.replaceChildren();
+    paparan.hidden = !item;
+    document.body.style.overflow = item ? "hidden" : "";
+    if (!item) return;
+    const bingkai = document.createElement("iframe");
+    bingkai.src = asas + item[0];
+    bingkai.title = item[1];
+    isi.append(bingkai);
+    document.getElementById("tajuk").textContent = item[1];
+  }
+  addEventListener("hashchange", () => { dariMenu = true; papar(); });
+  document.getElementById("kembali").addEventListener("click", () => {
+    if (dariMenu) history.back();
+    else { history.replaceState(null, "", location.pathname); papar(); }
+  });
+  papar();
+
+  // Pastikan skrin kekal menyala (Screen Wake Lock)
+  let kunci = null;
+  async function hidupkanSkrin() {
+    if (!("wakeLock" in navigator) || document.visibilityState !== "visible") return;
+    if (kunci && !kunci.released) return;
+    try { kunci = await navigator.wakeLock.request("screen"); } catch (e) {}
+  }
+  hidupkanSkrin();
+  document.addEventListener("visibilitychange", hidupkanSkrin);
+  document.addEventListener("click", hidupkanSkrin);
+  // Sentuhan di dalam halaman doa juga mengaktifkan semula
+  addEventListener("blur", hidupkanSkrin);
+</script>
+</body>
+</html>
