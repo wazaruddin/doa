@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3 Doa Taubat</title>
+<meta name="claude:search" content="Slaid animasi tiga doa taubat dalam tulisan Arab berbaris dengan maksud bahasa Melayu. Teks muncul perkataan demi perkataan, boleh diketik atau dimainkan secara automatik.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ea;--ink:#1d1a16;--gold:#a3834a;--red:#7d2e35;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17211e;--ink:#f3ecdd;--gold:#cfae6e;--red:#e59a9d}}
+:root[data-theme=dark]{--bg:#17211e;--ink:#f3ecdd;--gold:#cfae6e;--red:#e59a9d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);text-align:center}
+main{flex:1;min-height:0;overflow:auto;display:flex;cursor:pointer}
+section{display:none;margin:auto;max-width:720px;width:100%;padding:16px 0}
+section.on{display:block}
+.ar{font-family:Amiri,"Traditional Arabic",serif;font-size:clamp(1.7rem,6.5vw,2.8rem);line-height:2.1;margin:0}
+.ar span{opacity:0;animation:in .7s forwards}
+.ar span.r{color:var(--red)}
+h1{font-size:4.5rem;color:var(--gold);line-height:1.8}
+.ms{color:var(--ink);line-height:1.6;font-size:1rem;opacity:0;animation:in 1s forwards}
+.orn{color:var(--gold);font-size:1.5rem;animation:spin 14s linear infinite;display:inline-block}
+@keyframes in{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+nav{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+button{background:none;border:1px solid var(--gold);color:var(--ink);border-radius:99px;padding:10px 16px;font:inherit}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style></head><body>
+<main id="m">
+<section><div class="orn">❁</div><h1 class="ar" dir="rtl" data-r="1">تَوْبَةٌ</h1><p class="ms">3 Doa Taubat. Ketik untuk mula.</p></section>
+<section><p class="ms"><b>Doa Nabi Adam a.s. (al-A’raf: 23)</b></p><p class="ar" dir="rtl" data-r="1">رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ</p><p class="ms">Wahai Tuhan kami, kami telah menzalimi diri kami. Jika Engkau tidak mengampuni dan merahmati kami, nescaya kami termasuk orang yang rugi.</p></section>
+<section><p class="ms"><b>Sayyidul Istighfar (riwayat al-Bukhari)</b></p><p class="ar" dir="rtl" data-r="2">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ</p><p class="ms">Ya Allah, Engkau Tuhanku, tiada Tuhan selain Engkau. Engkau menciptakanku dan aku hamba-Mu. Aku berpegang pada janji-Mu sedaya upayaku. Aku berlindung daripada keburukan perbuatanku. Aku mengakui nikmat-Mu dan dosaku, maka ampunilah aku. Tiada yang mengampuni dosa melainkan Engkau.</p></section>
+<section><p class="ms"><b>Doa ajaran Nabi ﷺ kepada Abu Bakar r.a. (al-Bukhari dan Muslim)</b></p><p class="ar" dir="rtl" data-r="1">اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ، وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ</p><p class="ms">Ya Allah, aku telah banyak menzalimi diriku, dan tiada yang mengampuni dosa selain Engkau. Ampunilah aku dengan keampunan daripada-Mu dan rahmatilah aku. Sesungguhnya Engkau Maha Pengampun lagi Maha Penyayang.</p></section>
+</main>
+<nav><button id="p">Sebelum</button><button id="a">Main auto</button><button id="n">Seterusnya</button></nav>
+<script>
+const S=[...document.querySelectorAll('section')],m=document.getElementById('m'),a=document.getElementById('a');
+let i=0,t,auto=false;
+S.forEach(s=>{const e=s.querySelector('.ar'),w=e.textContent.split(' ');
+e.innerHTML=w.map((x,k)=>`<span class="${k<+e.dataset.r?'r':''}" style="animation-delay:${k*.22}s">${x}</span>`).join(' ');
+[...s.querySelectorAll('.ms')].pop().style.animationDelay=w.length*.22+'s'});
+function go(k){i=(k+S.length)%S.length;S.forEach((s,j)=>s.classList.toggle('on',j==i));m.scrollTop=0;clearTimeout(t);
+if(auto)t=setTimeout(()=>go(i+1),4000+S[i].querySelectorAll('span').length*600)}
+document.getElementById('n').onclick=m.onclick=()=>go(i+1);
+document.getElementById('p').onclick=()=>go(i-1);
+a.onclick=()=>{auto=!auto;a.textContent=auto?'Henti':'Main auto';go(i)};
+onkeydown=e=>{if(e.key=='ArrowRight')go(i+1);if(e.key=='ArrowLeft')go(i-1)};
+go(0);
+</script></body></html>

@@ -1,0 +1,78 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zikir Selepas Solat</title>
+<meta name="claude:search" content="Slaid animasi zikir ringkas selepas solat dalam bahasa Melayu. Sepuluh bacaan dengan teks Arab, rumi dan maksud; boleh leret, tekan butang atau main automatik.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d3b3a;--ink:#f6f1e3;--soft:#b9d0c9;--gold:#e8bd5a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'Nunito Sans',sans-serif;display:flex;flex-direction:column;text-align:center}
+#beads{display:flex;justify-content:center;gap:4px;padding:14px 8px}
+#beads button{width:22px;height:22px;border:1px solid var(--gold);border-radius:50%;background:none;padding:0;cursor:pointer;transition:background .4s,transform .4s}
+#beads .on{background:var(--gold)}#beads .now{transform:scale(1.25)}
+main{flex:1;min-height:0;overflow-y:auto;display:flex;padding:8px 20px}
+section{margin:auto;max-width:640px;width:100%}
+section>*{animation:in .7s both}
+h1{font-size:1.1rem;color:var(--gold)}
+.n{color:var(--soft);font-size:.9rem}
+.ar{font:2rem/2.2 'Amiri',serif;direction:rtl;margin:12px 0;animation-delay:.15s}
+.long .ar{font-size:1.6rem}
+.rm{color:var(--soft);font-style:italic;animation-delay:.35s}
+.mk{margin-top:14px;animation-delay:.55s}
+@keyframes in{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+nav{display:flex;gap:10px;padding:12px 16px;justify-content:center}
+nav button{font:700 1rem 'Nunito Sans',sans-serif;color:var(--ink);background:none;border:1px solid var(--soft);border-radius:30px;padding:10px 18px;cursor:pointer}
+nav #play{background:var(--gold);border-color:var(--gold);color:var(--bg);min-width:100px}
+#ctr{display:flex;align-items:center;justify-content:center;gap:14px;padding-top:8px}
+#ctr[hidden]{display:none}
+#tap{width:96px;height:96px;border-radius:50%;border:4px solid var(--gold);background:none;color:var(--ink);font:700 1.5rem 'Nunito Sans',sans-serif;cursor:pointer;touch-action:manipulation;user-select:none}
+#tap:active{transform:scale(.93)}
+#tap.done{background:var(--gold);color:var(--bg)}
+#reset{background:none;border:0;color:var(--soft);font:inherit;text-decoration:underline;cursor:pointer}
+#ctr span{width:80px}
+.ar span{display:block;transition:opacity .3s}
+button:focus-visible{outline:3px solid var(--ink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="beads"></div><main id="m" aria-live="polite"></main>
+<div id="ctr"><span id="lbl" aria-live="polite"></span><button id="tap" aria-label="Kira bacaan"></button><span><button id="reset">Ulang</button></span></div>
+<nav><button id="prev">Sebelum</button><button id="play">Main</button><button id="next">Seterusnya</button></nav>
+<script>
+const tahlil="لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+tr="Laa ilaaha illallaahu wahdahu laa syariika lah, lahul mulku wa lahul hamdu, yuhyii wa yumiitu, wa huwa ‘alaa kulli syai-in qadiir",
+tm="Tiada Tuhan melainkan Allah Yang Maha Esa, tiada sekutu bagi-Nya. Milik-Nya segala kerajaan dan bagi-Nya segala pujian. Dia yang menghidupkan dan mematikan, dan Dia Maha Berkuasa atas segala sesuatu.";
+const S=[
+["Istighfar","3 kali","أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ","Astaghfirullaahal-‘Aziim alladzii laa ilaaha illaa huwal-Hayyul-Qayyuum wa atuubu ilaih","Aku memohon ampun kepada Allah Yang Maha Agung, tiada Tuhan melainkan Dia, Yang Maha Hidup lagi Maha Berdiri Sendiri, dan aku bertaubat kepada-Nya."],
+["Tahlil","3 kali",tahlil,tr,tm],
+["Mohon dijauhkan dari neraka","3 kali","اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ","Allaahumma ajirnii minan-naar","Ya Allah, lindungilah aku daripada api neraka."],
+["Doa kesejahteraan","1 kali","اللَّهُمَّ أَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ، وَإِلَيْكَ يَعُودُ السَّلَامُ، فَحَيِّنَا رَبَّنَا بِالسَّلَامِ، وَأَدْخِلْنَا الْجَنَّةَ دَارَ السَّلَامِ، تَبَارَكْتَ رَبَّنَا يَا ذَا الْجَلَالِ وَالْإِكْرَامِ","Allaahumma antas-salaam, wa minkas-salaam, wa ilaika ya‘uudus-salaam, fahayyinaa rabbanaa bis-salaam, wa adkhilnal-jannata daaras-salaam, tabaarakta rabbanaa yaa dzal-jalaali wal-ikraam","Ya Allah, Engkaulah Kesejahteraan, daripada-Mu datangnya kesejahteraan dan kepada-Mu ia kembali. Hidupkanlah kami, wahai Tuhan kami, dengan sejahtera dan masukkanlah kami ke syurga, negeri kesejahteraan. Maha Berkat Engkau, wahai Tuhan kami yang memiliki keagungan dan kemuliaan."],
+["Ayat Kursi","Al-Baqarah 2:255","اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ","","Allah, tiada Tuhan melainkan Dia, Yang Maha Hidup lagi Maha Berdiri Sendiri. Dia tidak mengantuk dan tidak tidur. Milik-Nya apa yang di langit dan di bumi. Tiada yang dapat memberi syafaat di sisi-Nya kecuali dengan izin-Nya. Dia mengetahui apa yang di hadapan dan di belakang mereka, dan mereka tidak meliputi sedikit pun ilmu-Nya kecuali apa yang Dia kehendaki. Kursi-Nya meliputi langit dan bumi, dan tidak berat bagi-Nya memelihara keduanya. Dia Maha Tinggi lagi Maha Agung."],
+["Tasbih, tahmid dan takbir","33 kali setiap satu","<span>سُبْحَانَ اللَّهِ</span><span>الْحَمْدُ لِلَّهِ</span><span>اللَّهُ أَكْبَرُ</span>","Subhaanallaah · Alhamdulillaah · Allaahu akbar","Maha Suci Allah. Segala puji bagi Allah. Allah Maha Besar."],
+["Takbir dan pujian","1 kali","اللَّهُ أَكْبَرُ كَبِيرًا، وَالْحَمْدُ لِلَّهِ كَثِيرًا، وَسُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلًا","Allaahu akbar kabiiraa, walhamdu lillaahi katsiiraa, wa subhaanallaahi bukratan wa ashiilaa","Allah Maha Besar dengan sebesar-besarnya, segala puji bagi Allah sebanyak-banyaknya, dan Maha Suci Allah pada waktu pagi dan petang."],
+["Tahlil","1 kali",tahlil,tr,tm],
+["Hauqalah","1 kali","لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ","Laa hawla wa laa quwwata illaa billaahil-‘Aliyyil-‘Aziim","Tiada daya dan tiada kekuatan melainkan dengan pertolongan Allah Yang Maha Tinggi lagi Maha Agung."],
+["Istighfar penutup","3 kali","أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ","Astaghfirullaahal-‘Aziim","Aku memohon ampun kepada Allah Yang Maha Agung."]];
+let i=0,t;const $=x=>document.getElementById(x);
+S.forEach((_,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Zikir '+(k+1));b.onclick=()=>{stop();go(k)};$('beads').append(b)});
+function go(k){i=(k+S.length)%S.length;const [h,c,a,r,m]=S[i];
+$('m').innerHTML=`<section class="${a.length>250&&i!=5?'long':''}"><h1>${h}</h1><p class="n">Zikir ${i+1} daripada ${S.length}, ${c}</p><p class="ar" lang="ar">${a}</p><p class="rm">${r}</p><p class="mk">${m}</p></section>`;
+$('m').scrollTop=0;[...$('beads').children].forEach((b,n)=>b.className=(n<=i?'on':'')+(n==i?' now':''));count()}
+const T={0:3,1:3,2:3,5:99,9:3},C={};
+function count(){const max=T[i];$('ctr').hidden=!max;if(!max)return;
+const v=C[i]||0,done=v>=max;let show=v,of=max,lbl=done?'Selesai':'Tekan untuk kira';
+if(i==5){const p=Math.min(2,Math.floor(v/33));show=v-p*33;of=33;if(!done)lbl=['Subhanallah','Alhamdulillah','Allahu Akbar'][p];
+document.querySelectorAll('.ar span').forEach((s,n)=>s.style.opacity=done||n==p?1:.3)}
+$('lbl').textContent=lbl;$('tap').textContent=show+'/'+of;$('tap').className=done?'done':''}
+$('tap').onclick=()=>{stop();const v=C[i]||0;if(v>=T[i])return;C[i]=v+1;count();
+if(navigator.vibrate)navigator.vibrate(C[i]==T[i]||(i==5&&C[i]%33==0)?200:30)};
+$('reset').onclick=()=>{C[i]=0;count()};
+function stop(){clearTimeout(t);t=0;$('play').textContent='Main'}
+function auto(){t=setTimeout(()=>{if(i==S.length-1)return stop();go(i+1);auto()},Math.max(8000,(S[i][2].length+S[i][4].length)*70))}
+$('play').onclick=()=>{if(t)return stop();if(i==S.length-1)go(0);$('play').textContent='Jeda';auto()};
+$('prev').onclick=()=>{stop();go(i-1)};$('next').onclick=()=>{stop();go(i+1)};
+onkeydown=e=>{if(e.key=='ArrowRight')$('next').click();if(e.key=='ArrowLeft')$('prev').click()};
+let x,y;$('m').ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
+$('m').ontouchend=e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>60&&Math.abs(d)>Math.abs(e.changedTouches[0].clientY-y))$(d<0?'next':'prev').click()};
+go(0);
+</script></body></html>
